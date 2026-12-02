@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mlt LC_NUMERIC="C" producer="main_bin" version="7.24.0" root="/home/editor/Videos/interview">
+ <profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080" progressive="1" description="HD 1080p 25 fps"/>
+ <producer id="producer0" in="00:00:00.000" out="00:00:59.960">
+  <property name="length">2147483647</property>
+  <property name="resource">black</property>
+  <property name="mlt_service">color</property>
+ </producer>
+ <chain id="chain0" out="00:02:00.000">
+  <property name="length">3001</property>
+  <property name="resource">footage/interview_a.mp4</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="kdenlive:id">2</property>
+  <property name="kdenlive:clipname"></property>
+ </chain>
+ <chain id="chain1" out="00:00:30.000">
+  <property name="length">751</property>
+  <property name="resource">footage/city_broll.mov</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="kdenlive:id">3</property>
+ </chain>
+ <producer id="producer1" in="00:00:00.000" out="00:00:04.960">
+  <property name="length">125</property>
+  <property name="resource">0xffffffff</property>
+  <property name="mlt_service">color</property>
+  <property name="kdenlive:clipname">White flash</property>
+  <property name="kdenlive:id">4</property>
+ </producer>
+ <producer id="producer2" out="00:00:12.000">
+  <property name="length">301</property>
+  <property name="resource">0.5:footage/city_broll.mov</property>
+  <property name="warp_speed">0.5</property>
+  <property name="warp_resource">footage/city_broll.mov</property>
+  <property name="mlt_service">timewarp</property>
+  <property name="kdenlive:id">3</property>
+ </producer>
+ <playlist id="playlist0">
+  <property name="kdenlive:audio_track">1</property>
+  <blank length="00:00:00.800"/>
+  <entry producer="chain0" in="00:00:10.000" out="00:00:19.960">
+   <property name="kdenlive:id">2</property>
+   <filter id="filter0">
+    <property name="mlt_service">volume</property>
+    <property name="kdenlive_id">fadein</property>
+   </filter>
+  </entry>
+ </playlist>
+ <playlist id="playlist1">
+  <property name="kdenlive:audio_track">1</property>
+ </playlist>
+ <tractor id="tractor0" in="00:00:00.000">
+  <property name="kdenlive:audio_track">1</property>
+  <property name="kdenlive:track_name">Dialogue</property>
+  <track hide="video" producer="playlist0"/>
+  <track hide="video" producer="playlist1"/>
+  <filter id="filter1">
+   <property name="mlt_service">volume</property>
+   <property name="internal_added">237</property>
+  </filter>
+  <filter id="filter2">
+   <property name="mlt_service">audiolevel</property>
+   <property name="disable">1</property>
+  </filter>
+ </tractor>
+ <playlist id="playlist2">
+  <property name="kdenlive:audio_track">1</property>
+ </playlist>
+ <playlist id="playlist3">
+  <property name="kdenlive:audio_track">1</property>
+ </playlist>
+ <tractor id="tractor1" in="00:00:00.000">
+  <property name="kdenlive:audio_track">1</property>
+  <property name="kdenlive:track_name">Music</property>
+  <track hide="video" producer="playlist2"/>
+  <track hide="video" producer="playlist3"/>
+ </tractor>
+ <playlist id="playlist4">
+  <blank length="00:00:01.000"/>
+  <entry producer="chain0" in="00:00:10.200" out="00:00:15.160">
+   <property name="kdenlive:id">2</property>
+  </entry>
+  <entry producer="chain0" in="00:00:20.000" out="00:00:24.960">
+   <property name="kdenlive:id">2</property>
+   <filter id="filter3">
+    <property name="mlt_service">affine</property>
+    <property name="kdenlive_id">transform</property>
+   </filter>
+  </entry>
+ </playlist>
+ <playlist id="playlist5">
+  <blank length="00:00:05.800"/>
+  <entry producer="producer1" in="00:00:00.000" out="00:00:00.360"/>
+ </playlist>
+ <tractor id="tractor2" in="00:00:00.000">
+  <property name="kdenlive:track_name">Main</property>
+  <track hide="audio" producer="playlist4"/>
+  <track hide="audio" producer="playlist5"/>
+  <transition id="transition0" in="00:00:05.800" out="00:00:06.160">
+   <property name="a_track">0</property>
+   <property name="b_track">1</property>
+   <property name="mlt_service">luma</property>
+   <property name="kdenlive_id">dissolve</property>
+   <property name="kdenlive:mixcut">5</property>
+  </transition>
+ </tractor>
+ <playlist id="playlist6">
+  <blank length="00:00:03.000"/>
+  <entry producer="producer2" in="00:00:00.000" out="00:00:01.960">
+   <property name="kdenlive:id">3</property>
+  </entry>
+  <blank length="00:00:02.000"/>
+  <entry producer="chain1" in="00:00:05.000" out="00:00:06.960">
+   <property name="kdenlive:id">3</property>
+  </entry>
+ </playlist>
+ <playlist id="playlist7"/>
+ <tractor id="tractor3" in="00:00:00.000">
+  <property name="kdenlive:track_name">B-roll</property>
+  <property name="kdenlive:locked_track">1</property>
+  <track hide="audio" producer="playlist6"/>
+  <track hide="audio" producer="playlist7"/>
+ </tractor>
+ <tractor id="tractor4" in="00:00:00.000" out="00:00:10.960">
+  <property name="kdenlive:uuid">{8f7c0a3e-1111-2222-3333-444455556666}</property>
+  <property name="kdenlive:clipname">Interview cut</property>
+  <property name="kdenlive:sequenceproperties.guides">[{"comment":"Hook","pos":25,"type":0},{"comment":"Act 2","pos":150,"type":1}]</property>
+  <track producer="producer0"/>
+  <track hide="both" producer="tractor1"/>
+  <track hide="video" producer="tractor0"/>
+  <track producer="tractor2"/>
+  <track producer="tractor3"/>
+  <transition id="transition1">
+   <property name="a_track">0</property>
+   <property name="b_track">2</property>
+   <property name="mlt_service">mix</property>
+   <property name="internal_added">237</property>
+  </transition>
+  <transition id="transition2" in="00:00:03.000" out="00:00:04.960">
+   <property name="a_track">3</property>
+   <property name="b_track">4</property>
+   <property name="mlt_service">qtblend</property>
+   <property name="kdenlive_id">qtblend</property>
+  </transition>
+ </tractor>
+ <playlist id="main_bin">
+  <property name="kdenlive:docproperties.kdenliveversion">25.08.3</property>
+  <property name="kdenlive:docproperties.activetimeline">{8f7c0a3e-1111-2222-3333-444455556666}</property>
+  <property name="xml_retain">1</property>
+  <entry producer="chain0" in="00:00:00.000" out="00:02:00.000"/>
+  <entry producer="chain1" in="00:00:00.000" out="00:00:30.000"/>
+  <entry producer="producer1" in="00:00:00.000" out="00:00:04.960"/>
+  <entry producer="tractor4" in="00:00:00.000" out="00:00:10.960"/>
+ </playlist>
+ <tractor id="tractor5" in="00:00:00.000" out="00:00:10.960">
+  <property name="kdenlive:projectTractor">1</property>
+  <track producer="tractor4" in="00:00:00.000" out="00:00:10.960"/>
+ </tractor>
+</mlt>
