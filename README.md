@@ -15,6 +15,25 @@ A [Pi](https://github.com/earendil-works/pi) extension that turns Pi into a pati
 | `/clear-highlight` | Remove any on-screen highlight |
 | `/kdenlive-keys` | Toggle a shortcut cheat sheet above the editor |
 
+![Highlight over Kdenlive's razor tool](docs/screenshots/01-highlight-razor.png)
+
+<details><summary>More screenshots (real Kdenlive 23.08 on X11, driven through a Pi session)</summary>
+
+Numbered steps on the timeline:
+
+![Numbered steps](docs/screenshots/02-numbered-steps.png)
+
+Click-through: clicking inside the highlight switches Kdenlive from Selection (top) to Razor (bottom):
+
+![Click-through](docs/screenshots/03-click-through.png)
+
+What the model sees when it zooms into the toolbar, and stacked labels for neighbouring targets:
+
+![Model zoom view](docs/screenshots/04-model-zoom-view.png)
+![Stacked labels](docs/screenshots/05-stacked-labels.png)
+
+</details>
+
 ## Coach mode
 
 The mentor persona ([`MENTOR.md`](MENTOR.md)) and the four tools are only active in **coach mode**, so the extension doesn't hijack your normal coding sessions. Coach mode turns on automatically when:
@@ -29,7 +48,8 @@ The choice is remembered per session.
 
 - **Pi** 1.7+ and Node 22.18+
 - **ffmpeg / ffprobe** (footage frames and screenshot processing)
-- **Python 3 + PyQt6** for the highlight overlay: `sudo apt install python3-pyqt6` · `sudo dnf install python3-pyqt6` · `sudo pacman -S python-pyqt6` · or `pip install PyQt6`
+- **Python 3 + PyQt6** for the highlight overlay: `sudo apt install python3-pyqt6` · `sudo dnf install python3-pyqt6` · `sudo pacman -S python-pyqt6` · or `pip install PyQt6` (pip's Qt also needs `libxcb-cursor0` on X11/XWayland)
+- On X11 a **compositor** must be running for the overlay to be transparent (KDE/GNOME have one built in; on bare window managers use e.g. `picom`)
 - A screenshot CLI, tried in this order: `spectacle` (KDE), `grim` (wlroots Wayland), `gnome-screenshot`, `maim`, `scrot`, `import` (ImageMagick). Or set `KDENLIVE_COACH_SCREENSHOT_CMD`.
 - A **vision-capable model** in Pi (`/model`).
 

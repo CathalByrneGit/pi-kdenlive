@@ -15,6 +15,9 @@ const execAsync = promisify(exec);
 /** Long edge of the image handed to the model. Below Pi's 2000px auto-resize and vision models' sweet spot. */
 export const MAX_SHOT_EDGE = Number(process.env.KDENLIVE_COACH_MAX_SHOT_EDGE ?? 1568);
 
+/** Close-ups are enlarged towards this long edge (max 4x). */
+export const MIN_ZOOM_EDGE = 1000;
+
 export interface Shot {
   id: string;
   /** Pixel size of the image the model received. */
@@ -133,7 +136,12 @@ export async function captureScreen(opts: CaptureOptions = {}): Promise<CaptureR
     // Re-derive the region from the integer crop so the mapping is exact.
     region = { x: cropX / rawW, y: cropY / rawH, w: cropW / rawW, h: cropH / rawH };
 
-    const scale = Math.min(1, MAX_SHOT_EDGE / Math.max(cropW, cropH));
+    // Full shots are only ever shrunk. Close-ups are enlarged (up to 4x, to ~MIN_ZOOM_EDGE px) so a vision
+    // model can actually read small icons; at native size a toolbar crop is only a couple of hundred px wide.
+    const longEdge = Math.max(cropW, cropH);
+    const scale = opts.zoom
+      ? Math.min(MAX_SHOT_EDGE / longEdge, Math.max(1, Math.min(4, MIN_ZOOM_EDGE / longEdge)))
+      : Math.min(1, MAX_SHOT_EDGE / longEdge);
     const outW = Math.max(2, Math.round((cropW * scale) / 2) * 2);
     const outH = Math.max(2, Math.round((cropH * scale) / 2) * 2);
 

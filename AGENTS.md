@@ -25,4 +25,7 @@ Pi extension (Kdenlive editing coach). Read README.md for the user-facing pictur
   (the 2nd carries same-track mixes); audio tracks are labelled A1 nearest the video tracks (reverse MLT order);
   transitions/filters with `internal_added` are automatic, not user-made.
 - Don't block startup in non-coach sessions (e.g. no UDP round-trips to an overlay that isn't running).
+- Real-UI testing works headless: Xvfb + openbox + picom (compositor needed for transparency) + `kdenlive`
+  (needs a D-Bus session, `frei0r-plugins`, and pip PyQt6 needs `libxcb-cursor0`). Drive the extension through
+  a Pi SDK session with a faux model, screenshot with `scrot`, click with `xdotool`.
 - Verify Kdenlive UI/shortcut claims against docs.kdenlive.org before putting them in `MENTOR.md`.

@@ -92,6 +92,7 @@ class ScreenOverlay(QWidget):
         p.setFont(font)
         fm = QFontMetrics(font)
 
+        placed = []  # badge rects already drawn, so adjacent targets don't hide each other's labels
         for i, b in enumerate(boxes):
             rect = QRectF(b["x"] - origin.x(), b["y"] - origin.y(), b["w"], b["h"])
             if not rect.intersects(QRectF(self.rect())):
@@ -120,12 +121,18 @@ class ScreenOverlay(QWidget):
                 continue
             tw = fm.horizontalAdvance(label) + 18
             th = fm.height() + 10
-            bx = rect.x()
-            by = rect.y() - th - 6
-            if by < 4:  # no room above -> put the badge below the box
-                by = rect.bottom() + 6
-            bx = max(4.0, min(bx, self.width() - tw - 4))
-            badge = QRectF(bx, by, tw, th)
+            bx = max(4.0, min(rect.x(), self.width() - tw - 4))
+            # Candidate slots: stacked rows above the box, then rows below it.
+            above = [rect.y() - (th + 6) - k * (th + 4) for k in range(4)]
+            below = [rect.bottom() + 6 + k * (th + 4) for k in range(4)]
+            candidates = [y for y in above if y >= 4] + [y for y in below if y + th <= self.height() - 4]
+            badge = QRectF(bx, candidates[0] if candidates else rect.y(), tw, th)
+            for y in candidates:
+                trial = QRectF(bx, y, tw, th)
+                if not any(trial.adjusted(-2, -2, 2, 2).intersects(r) for r in placed):
+                    badge = trial
+                    break
+            placed.append(badge)
             path = QPainterPath()
             path.addRoundedRect(badge, 6, 6)
             p.fillPath(path, QColor(15, 23, 42, 235))

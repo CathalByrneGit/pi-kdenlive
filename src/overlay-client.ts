@@ -106,7 +106,13 @@ export async function ensureOverlay(scriptPath: string): Promise<StartResult> {
     }
     if (exited) break;
   }
-  const hint = /No module named/.test(stderr) ? " (install PyQt6: pip install PyQt6)" : "";
+  const hint = /No module named/.test(stderr)
+    ? " (install PyQt6: pip install PyQt6, or your distro's python3-pyqt6 package)"
+    : /xcb-cursor|xcb_cursor/.test(stderr) || /no Qt platform plugin/i.test(stderr)
+      ? " (Qt's X11 plugin needs libxcb-cursor0: e.g. sudo apt install libxcb-cursor0)"
+      : /libEGL/.test(stderr)
+        ? " (Qt needs libEGL: e.g. sudo apt install libegl1)"
+        : "";
   if (!exited) child.kill();
   return { running: false, error: `overlay failed to start${hint}${stderr ? `: ${stderr.trim().split("\n").slice(-3).join(" ")}` : ""}` };
 }

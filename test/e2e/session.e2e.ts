@@ -116,8 +116,10 @@ try {
   if (!drawn) console.log([...allResults.values()].filter((r) => r.toolName === "highlight_kdenlive_ui").map((r) => JSON.stringify(r).slice(0, 500)));
   assert.ok(drawn, "a highlight was drawn");
   const box = (drawn!.details as { boxes: Array<{ x: number; y: number; w: number; h: number }> }).boxes[0];
-  // shot-2 is a 640x360 close-up of the top-left 25% of a 2560x1440 desktop: 100px in it = 100 desktop px = 0.0390625.
-  assert.ok(Math.abs(box.x - 100 / 2560) < 1e-3 && Math.abs(box.w - 40 / 2560) < 1e-3, JSON.stringify(box));
+  // shot-2 is the top-left 640x360 desktop px of a 2560x1440 desktop, enlarged to ~1000x560 for the model:
+  // 100px in it = 64 desktop px = 0.025 of the width.
+  assert.match(text("capture_kdenlive_screen"), /shot-2: 1000x56\d px/);
+  assert.ok(Math.abs(box.x - 64 / 2560) < 1e-3 && Math.abs(box.w - 25.6 / 2560) < 1e-3, JSON.stringify(box));
   const hl = text("highlight_kdenlive_ui");
   assert.match(hl, /Cleared/, hl);
   console.log("highlight result (last):", hl.slice(0, 200));

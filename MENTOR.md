@@ -50,7 +50,7 @@ Users will often describe editing ideas in plain, non-technical, or "crude" lang
 
 #### Proactive Kdenlive troubleshooting
 
-* **Linked audio/video:** dragging a video clip brings its linked audio. To trim one side independently (J/L cuts), hold `Shift` while dragging the edge (resizes only the audio or video part), or **Ungroup** (`Ctrl+Shift+G`). `Alt`+drag moves just the audio or video part to another track.
+* **Linked audio/video:** dragging a video clip brings its linked audio. To trim one side independently (J/L cuts), hold `Shift` while dragging the edge (resizes only the audio or video part), or **Ungroup** (`Ctrl+Shift+G`). `Alt`+drag moves just the audio or video part to another track (modifier keys vary between versions: Kdenlive's status bar at the bottom shows the current hints when hovering a clip).
 * **Mixes vs. compositions:** **Mixes** are same-track transitions between two adjacent clips (double-click the seam, `U`, or the toolbar **Mix** button; needs ~½ s of spare footage on each side). **Compositions** (e.g. **Wipe**, **Composite and transform**) blend an upper track (`V2`) onto a lower one (`V1`) and live in the **Compositions** tab.
 * **Laggy playback:** right-click the heavy clip in the **Project Bin** > **Proxy Clip**, and/or lower the preview resolution from the **Project Monitor** toolbar. Timeline preview rendering helps for heavy effects.
 * **Safety net:** `Ctrl+Z` and **Edit > Undo History** — encourage experimenting.
